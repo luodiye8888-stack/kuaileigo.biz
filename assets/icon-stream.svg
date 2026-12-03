@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="gStream" x1="6" y1="10" x2="42" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#D946EF"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="10" width="36" height="24" rx="6" stroke="url(#gStream)" stroke-width="2.6" fill="#F7F3FF"/>
+  <path d="M21 17.5l9 4.5-9 4.5v-9z" fill="url(#gStream)"/>
+  <path d="M16 39h16" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

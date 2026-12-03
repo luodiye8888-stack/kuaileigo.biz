@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地区与网络代理可用性检测工具 - 快雷GO官方排查指南</title>
+  <meta name="description" content="快雷GO地区与网络代理检测工具，帮助快速判断当前网络环境是否适合使用代理，准确区分企业校园网管理员禁止代理连接与中国防火长城GFW跨境限制，提供实用排查方案。">
+  <meta name="keywords" content="代理检测,网络受限排查,管理员禁止代理,GFW跨境限制,快雷GO,网络加速检测">
+  <link rel="canonical" href="https://kuaileigo.biz/net-check-biz.html">
+  <meta property="og:title" content="地区与网络代理可用性检测工具 - 快雷GO">
+  <meta property="og:description" content="一键检测浏览器时区、语言与本地网络特征，配合交互式排查区分局域网管理员拦截与GFW跨境限制。">
+  <meta property="og:image" content="https://kuaileigo.biz/assets/logo.png">
+  <meta property="og:url" content="https://kuaileigo.biz/net-check-biz.html">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://kuaileigo.biz/" class="brand" aria-label="返回快雷GO首页">
+        <img src="assets/logo.png" alt="快雷GO品牌几何闪电标识" width="34" height="34">
+        <span>快雷GO</span>
+      </a>
+      <nav class="main-nav" aria-label="页面导航">
+        <a href="https://kuaileigo.biz/">返回首页</a>
+        <a href="zixun-k7m2.html">推荐资讯</a>
+        <a href="about.html">关于我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="https://kuaileigo.biz/">快雷GO首页</a>
+        <span>/</span>
+        <span>地区与网络代理检测</span>
+      </div>
+
+      <article class="content-card">
+        <span class="mono-badge">本地环境自检 · 受限类型精准区分</span>
+        <h1>当前地区与网络环境代理适用性检测</h1>
+        <p>
+          很多用户在首次配置加速客户端或更换办公地点时，容易把“连不上海外站点”或“代理无法握手”统称为网络故障。实际上，日常遇到的连接受限主要分为两种截然不同的原因：<strong>一是所在局域网的管理员主动禁止了代理连接</strong>；<strong>二是处于中国防火长城（GFW）覆盖区域内的常规跨境访问限制</strong>。通过下方的环境特征检测与交互式自检，你可以在 1 分钟内定位问题根源并获得针对性建议。
+        </p>
+
+        <div class="callout-box">
+          <strong>快速入口提示：</strong>如果检测结果显示当前网络具备常规跨境加速条件，可直接返回 <a href="https://kuaileigo.biz/">快雷GO官方网站首页</a> 选择适合的专线套餐并下载对应客户端，即可快速恢复顺畅访问。
+        </div>
+
+        <h2>一、当前浏览器与本地网络特征自动读取</h2>
+        <p>以下数据完全在你的本地浏览器中实时读取，不会向任何第三方服务器上报个人隐私信息：</p>
+        <div class="check-grid">
+          <div class="check-box">
+            <div class="check-label">系统时区标识</div>
+            <div class="check-value" id="env-tz">检测中...</div>
+          </div>
+          <div class="check-box">
+            <div class="check-label">浏览器首选语言</div>
+            <div class="check-value" id="env-lang">检测中...</div>
+          </div>
+          <div class="check-box">
+            <div class="check-label">当前网络在线与连接特征</div>
+            <div class="check-value" id="env-net">检测中...</div>
+          </div>
+          <div class="check-box">
+            <div class="check-label">设备平台与加密传输支持</div>
+            <div class="check-value" id="env-platform">检测中...</div>
+          </div>
+        </div>
+
+        <h2>二、两种典型受限情形的核心差异</h2>
+        <div class="grid-2" style="margin: 20px 0 28px;">
+          <div class="card">
+            <span class="pill-tag" style="width: fit-content; margin-bottom: 10px;">情形一：局域网边界拦截</span>
+            <h3>网络管理员主动禁止代理连接</h3>
+            <p>常见于大型企业内网、政企办公网、部分高校校园网以及机场/酒店认证无线网。管理员通常会在网关防火墙、上网行为管理设备或公司电脑安全策略中拦截常见代理端口、阻断非标准加密协议，甚至限制本地客户端修改系统代理设置。</p>
+            <ul class="feature-list">
+              <li>现象：切换手机 4G/5G 热点后代理立刻可用，一连公司或校园无线网就全部超时</li>
+              <li>现象：客户端显示连接超时，且电脑系统代理选项被灰色锁定</li>
+              <li>对策：优先遵守所在单位网络规范；个人设备可切换蜂窝网络或使用伪装度更高的标准 443 端口加密线路</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill-tag" style="width: fit-content; margin-bottom: 10px;">情形二：跨境出口限制</span>
+            <h3>受到中国防火长城（GFW）的跨境连接限制</h3>
+            <p>当用户位于中国大陆家庭宽带或普通移动蜂窝网络环境时，直接访问部分海外网站、流媒体或 AI 服务会遇到域名解析异常、连接重置或极高丢包率。这属于标准的跨境出口策略限制，并非本地路由器禁止代理软件运行。</p>
+            <ul class="feature-list">
+              <li>现象：国内网站打开飞快，海外学术、AI 或影视站点直连打不开</li>
+              <li>现象：家庭宽带与手机流量下表现一致，本地软件可正常安装并接管流量</li>
+              <li>对策：非常适用快雷GO 提供的专线加密隧道服务，通过官方客户端登录接入中转专线即可稳定低延迟访问</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>三、交互式受限原因诊断问卷</h2>
+        <p>请根据你当前的真实上网场景勾选以下 3 项，系统将综合本地环境特征为你生成诊断结论：</p>
+
+        <form id="net-quiz">
+          <fieldset class="quiz-group">
+            <legend>1. 你当前接入的网络环境属于哪一类？</legend>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="envType" value="home" checked>
+                <span>家庭宽带（电信 / 联通 / 移动等）或个人手机 4G/5G 移动流量</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="envType" value="corp">
+                <span>公司企业内网、校园网、图书馆或需要网页认证的公共无线网</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="envType" value="overseas">
+                <span>我目前位于中国大陆以外的海外地区</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="quiz-group">
+            <legend>2. 尝试切换成个人手机流量热点后，代理连接情况如何变化？</legend>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="hotspot" value="works" checked>
+                <span>用手机流量可以正常连接，但连上当前无线网/网线就无法连接</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="hotspot" value="same">
+                <span>无论家庭宽带还是手机流量，直连海外都受限，还没启用加密专线代理</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="hotspot" value="bothfail">
+                <span>家庭宽带和手机流量开启现有代理后都频繁断连或延迟极高</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="quiz-group">
+            <legend>3. 你的电脑或手机上是否安装了单位下发的统一安全管控软件？</legend>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="endpoint" value="no" checked>
+                <span>没有，属于个人自有设备，可以自由安装软件与配置系统代理</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="endpoint" value="yes">
+                <span>有，公司电脑安装了终端审计、防泄密客户端或锁定了网络代理设置</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="btn-group" style="justify-content: flex-start; margin-top: 22px;">
+            <button type="submit" class="btn btn-primary">立即生成检测报告</button>
+            <a href="https://kuaileigo.biz/" class="btn btn-secondary">返回快雷GO首页</a>
+          </div>
+        </form>
+
+        <div id="result-panel" class="result-panel" aria-live="polite">
+          <h3 id="result-title" style="margin-top: 0;">检测结论</h3>
+          <p id="result-desc"></p>
+          <ul id="result-tips" class="feature-list"></ul>
+          <div style="margin-top: 18px;">
+            <a href="https://kuaileigo.biz/" class="btn btn-primary btn-sm">前往快雷GO首页查看专线方案</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="sitemap.html" target="_blank">网站地图</a>
+        <a href="about.html" target="_blank">关于我们</a>
+        <a href="terms.html" target="_blank">服务条款</a>
+        <a href="privacy.html" target="_blank">隐私政策</a>
+      </div>
+      <div class="footer-copy">© 快雷GO (kuaileigo.biz) · 保留所有权利</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tz = '未知时区';
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '未知时区';
+      } catch (e) {}
+      var lang = navigator.language || 'zh-CN';
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      var netDesc = navigator.onLine ? '在线' : '离线';
+      if (conn && conn.effectiveType) {
+        netDesc += ' · 估算链路等级 ' + conn.effectiveType.toUpperCase();
+        if (typeof conn.rtt === 'number' && conn.rtt > 0) {
+          netDesc += '（往返参考 ' + conn.rtt + 'ms）';
+        }
+      }
+      var platform = navigator.platform || '标准桌面/移动环境';
+      var cryptoSupport = (window.crypto && window.crypto.subtle) ? '支持现代加密传输' : '基础传输环境';
+
+      document.getElementById('env-tz').textContent = tz;
+      document.getElementById('env-lang').textContent = lang;
+      document.getElementById('env-net').textContent = netDesc;
+      document.getElementById('env-platform').textContent = platform + ' · ' + cryptoSupport;
+
+      var form = document.getElementById('net-quiz');
+      var panel = document.getElementById('result-panel');
+      var titleEl = document.getElementById('result-title');
+      var descEl = document.getElementById('result-desc');
+      var tipsEl = document.getElementById('result-tips');
+
+      form.addEventListener('submit', function (evt) {
+        evt.preventDefault();
+        var envType = form.elements['envType'].value;
+        var hotspot = form.elements['hotspot'].value;
+        var endpoint = form.elements['endpoint'].value;
+        var isCnTz = /Shanghai|Chongqing|Urumqi|Harbin|Beijing/i.test(tz);
+
+        var title = '';
+        var desc = '';
+        var tips = [];
+
+        if (endpoint === 'yes' || (envType === 'corp' && hotspot === 'works')) {
+          title = '诊断结论：属于“网络管理员主动禁止代理连接”情形';
+          desc = '你的特征高度符合局域网防火墙、上网行为管理网关或终端策略拦截。由于手机热点下连接正常，说明并非设备本身故障，而是当前办公/校园网络边界主动阻断了代理端口或客户端流量。';
+          tips = [
+            '请先确认并遵守所在企业或学校的信息安全管理规定，切勿在受控办公设备上强行绕过内网审计策略。',
+            '若为个人自有设备在公共场所使用，可切换至个人手机 4G/5G 热点进行跨境加速。',
+            '在合规前提下，优先选择基于标准 HTTPS 443 端口伪装与高强度加密的专线节点，减少被普通路由器误拦截的概率。'
+          ];
+        } else if (envType === 'overseas') {
+          title = '诊断结论：当前位于海外网络环境，常规跨境不受 GFW 限制';
+          desc = '你所在的海外网络通常可直接访问国际站点。如果你仍需要保护公共无线网隐私、解锁特定地区（如中国香港、日本、美国）流媒体版权或降低跨区访问延迟，依然可以使用快雷GO 多地区节点。';
+          tips = [
+            '在酒店、机场等公共无线网下开启加密隧道可有效防止流量被嗅探。',
+            '若需访问特定区域限定流媒体或低风控 AI 节点，可在快雷GO 客户端中直接选择对应地区线路。'
+          ];
+        } else if (hotspot === 'bothfail') {
+          title = '诊断结论：当前既有线路抗封锁与晚高峰承载能力不足（受 GFW 与公网拥堵叠加影响）';
+          desc = '在家庭宽带和手机流量下均出现频繁断连或高延迟，说明你当前使用的可能是直连公网节点或低质量共享节点，在跨境出口处受到明显干扰与限速。';
+          tips = [
+            '建议更换为具备国内多线入口中转与海外原生落地的专线服务（如快雷GO）。',
+            '在官方客户端中刷新并同步最新高速节点，开启智能规则分流模式，避免国内流量绕行海外。',
+            '前往快雷GO 首页了解全平台客户端使用指引与高纯净度 AI / 流媒体专线。'
+          ];
+        } else {
+          title = '诊断结论：属于典型的“中国防火长城（GFW）跨境连接限制”，非常适合使用快雷GO';
+          desc = '综合你的本地时区（' + tz + (isCnTz ? '，中国大陆标准时区' : '') + '）与个人网络环境判断，当前本地路由并未封锁代理软件，只是普通直连跨境出口受限。接入稳定加密专线即可获得顺畅的国际网络体验。';
+          tips = [
+            '直接前往快雷GO 官网首页注册，新人 8 折仅需 ¥20/月尝鲜体验，或直接选择 ¥99/年（低至 ¥8.25/月）年度超值专线及大流量年卡。',
+            '下载对应系统的官方推荐客户端（Windows 10+、Android 15+、iOS 海外 Nextin、macOS 全系列），登录账号自动同步节点即可秒连。',
+            '日常使用建议保持“规则模式”，国内站点直连、海外与 AI 站点自动走专线。'
+          ];
+        }
+
+        titleEl.textContent = title;
+        descEl.textContent = desc;
+        tipsEl.innerHTML = '';
+        tips.forEach(function (item) {
+          var li = document.createElement('li');
+          li.textContent = item;
+          tipsEl.appendChild(li);
+        });
+        panel.classList.add('visible');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    })();
+  </script>
+</body>
+</html>
